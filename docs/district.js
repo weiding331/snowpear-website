@@ -75,6 +75,23 @@ SOFTWARE.
       serial++;
       locate.disabled = false;
     }
+    // Apply the limit after district filtering so other areas never take local slots.
+    const more = $('.more-events');
+    const inArea = el => !el.dataset.scope || current==='all' ||
+      el.dataset.scope.split(' ').includes(current);
+    function showReminders(expanded) {
+      if (!more) return;
+      let count = 0;
+      more.parentElement.querySelectorAll('.item').forEach(item => {
+        const matchesArea = inArea(item);
+        if (matchesArea) count++;
+        item.hidden = !matchesArea || (!expanded && count>6);
+      });
+      more.hidden = count<=6;
+      more.setAttribute('aria-expanded',String(expanded));
+      more.textContent = expanded ? '收起提醒' : txt('显示更多提醒','顯示更多提醒');
+    }
+    if (more) more.onclick = () => showReminders(more.getAttribute('aria-expanded')!=='true');
     function view(code) {
       current=code;
       select.value=code;
@@ -83,8 +100,9 @@ SOFTWARE.
       open.setAttribute('aria-label', txt('更换地区，当前为','更換地區，目前為')+label);
       document.querySelectorAll('[data-only]').forEach(el => el.hidden=el.dataset.only!==code);
       document.querySelectorAll('[data-scope]').forEach(el => {
-        el.hidden=code!=='all' && !el.dataset.scope.split(' ').includes(code);
+        el.hidden=!inArea(el);
       });
+      showReminders(false);
       document.querySelectorAll('.empty-scope').forEach(el => {
         el.hidden=!!el.parentElement.querySelector('.entry:not([hidden]),.item:not([hidden]),.notice');
       });
