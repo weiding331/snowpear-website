@@ -151,12 +151,20 @@ footer{border-top:1px solid var(--line)}
  td .change{font-size:11px;padding:3px}
  tbody th span{display:block}
  thead th,tbody small,.sources a.link{font-size:12px}
- .sources th{width:45%;overflow-wrap:anywhere}.sources td:last-child{min-width:62px}
  .quote{font-size:36px}.split{font-size:14px}
  .trend .chart{width:100%}.trend .chart text{font-size:16px}
  .trend .split{font-size:12px}
 }
-@media(max-width:385px){.dateline{font-size:10px;max-width:98px}.dateline span+span{display:none}.logo{margin-right:auto}.key{display:block}.key>div+div{margin-top:7px}.panel{padding:15px 12px}table{font-size:12px}.sources{font-size:11px}.sources td:last-child{min-width:50px}}
+@media(max-width:385px){.dateline{font-size:10px;max-width:98px}.dateline span+span{display:none}.logo{margin-right:auto}.key{display:block}.key>div+div{margin-top:7px}.panel{padding:15px 12px}table{font-size:12px}}
+@media screen and (max-width:760px){
+ .sources,.sources tbody,.sources tr,.sources tbody th{display:block;width:100%}
+ .sources thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .sources tr{border-bottom:1px solid var(--line);padding:12px 0}
+ .sources tbody th,.sources td{border:0;padding:4px 0}
+ .sources a.link{font-size:15px}
+ .sources td{display:flex;justify-content:space-between;gap:10px;font-size:14px;overflow-wrap:anywhere}
+ .sources td:before{content:attr(data-label);color:var(--dim);flex:none;text-align:left}
+}
 @media print{.tabs,.toggle,.btn,.skip,footer>.link{display:none}.panel,.hero,.entry{break-inside:avoid}body{background:white}a{color:inherit}}
 
 /* District picker and suburb summaries */
